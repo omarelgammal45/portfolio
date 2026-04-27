@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar Elgammal — Analog IC Design Engineer</title>
+  <style>
+    :root {
+      --bg:       #0a0e1a;
+      --bg2:      #0f1526;
+      --bg3:      #141d30;
+      --accent:   #00c8ff;
+      --accent2:  #0084a8;
+      --text:     #e0e8f0;
+      --muted:    #7a90a8;
+      --card:     #111827;
+      --border:   #1e2d42;
+      --radius:   12px;
+      --nav-bg:   rgba(10, 14, 26, 0.85);
+    }
+
+    html.light {
+      --bg:       #f0f4f8;
+      --bg2:      #e4eaf4;
+      --bg3:      #d8e0ef;
+      --accent:   #0077cc;
+      --accent2:  #005fa3;
+      --text:     #111827;
+      --muted:    #4b5563;
+      --card:     #ffffff;
+      --border:   #d1d9e6;
+      --nav-bg:   rgba(240, 244, 248, 0.88);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 5%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.1rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--accent); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,200,255,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,132,168,0.05) 0%, transparent 60%);
+    }
+    .grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.25);
+      color: var(--accent);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      padding-bottom: 0.15em;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html.light .hero-name {
+      background: linear-gradient(135deg, #111827 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .hero-location {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      opacity: 0.7;
+    }
+    .hero-location span { color: var(--accent); }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-primary:hover { background: #33d4ff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,200,255,0.25); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(0,200,255,0.4);
+    }
+    .btn-outline:hover { background: rgba(0,200,255,0.08); transform: translateY(-2px); }
+
+    /* ── LIGHT MODE HERO OVERRIDES ── */
+    html.light .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,119,204,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,95,163,0.05) 0%, transparent 60%);
+    }
+    html.light .grid-overlay {
+      background-image:
+        linear-gradient(rgba(0,119,204,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,119,204,0.06) 1px, transparent 1px);
+    }
+    html.light .hero-sub { color: #4b5563; }
+    html.light .hero-location { color: #4b5563; }
+
+    /* ── THEME TOGGLE BUTTON ── */
+    .theme-toggle {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover { background: rgba(0,200,255,0.1); border-color: var(--accent); transform: rotate(20deg); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5%; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700; margin-bottom: 1rem;
+    }
+    .section-line {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px; margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text { color: var(--muted); font-size: 1rem; line-height: 1.9; }
+    .about-text strong { color: var(--text); }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .stat-num {
+      font-size: 2rem; font-weight: 800;
+      color: var(--accent); line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-desc { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 8px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .timeline-item:hover { border-color: var(--accent2); transform: translateX(4px); }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -2.45rem; top: 1.8rem;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+    .exp-title { font-size: 1.1rem; font-weight: 700; }
+    .exp-date {
+      font-size: 0.8rem; color: var(--accent);
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.2);
+      padding: 0.2rem 0.7rem; border-radius: 100px;
+      white-space: nowrap;
+    }
+    .exp-company { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .exp-location { color: var(--muted); font-size: 0.8rem; margin-bottom: 1rem; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      position: relative; padding-left: 1.2rem;
+      color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem;
+    }
+    .exp-bullets li::before {
+      content: '▹';
+      position: absolute; left: 0;
+      color: var(--accent);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .edu-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .edu-degree { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .edu-school { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .edu-date { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.8rem; }
+    .edu-note {
+      font-size: 0.85rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.8rem; margin-top: 0.8rem;
+    }
+    .edu-badge {
+      display: inline-block;
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.2);
+      color: var(--accent);
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,200,255,0.08);
+    }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+    .project-icon { font-size: 1.6rem; }
+    .project-date { font-size: 0.75rem; color: var(--muted); }
+    .project-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; flex: 1; }
+    .project-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: rgba(0,200,255,0.06);
+      border: 1px solid rgba(0,200,255,0.15);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .skill-group:hover { border-color: var(--accent2); }
+    .skill-label {
+      font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.8rem;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .pill:hover { background: rgba(0,200,255,0.08); border-color: var(--accent2); }
+
+    /* ── CONTACT ── */
+    #contact {
+      text-align: center;
+      padding: 6rem 5% 8rem;
+    }
+    #contact .section-line { margin: 1rem auto 3rem; }
+    .contact-sub {
+      color: var(--muted); font-size: 1rem;
+      max-width: 480px; margin: 0 auto 2.5rem;
+    }
+    .contact-links {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.9rem 1.6rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, transform 0.2s, color 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+    .contact-link svg { width: 18px; height: 18px; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      nav { padding: 1rem 4%; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.75rem; }
+      section { padding: 4rem 4%; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">OE</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">🌙</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Analog IC Design Engineer</div>
+    <h1 class="hero-name">Omar Elgammal</h1>
+    <p class="hero-sub">High-Speed SerDes · DDR Interfaces · RF Front-Ends · Mixed-Signal Systems</p>
+    <p class="hero-location"><span>📍</span> Cairo, Egypt</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">Professional Summary</h2>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Results-driven <strong>Analog IC Design Engineer</strong> with 2+ years at
+          <strong>Si-Vision (Synopsys contractor)</strong>, specializing in high-speed
+          <strong>SerDes and DDR interfaces</strong>. Proven experience designing RX/TX blocks for
+          <strong>DDR LP5x</strong> and <strong>UCIE Gen 2</strong> in cutting-edge
+          <strong>TSMC N2P and N3P</strong> technology nodes.
+        </p>
+        <br />
+        <p>
+          Strong academic foundation with a B.Sc. in Electronics &amp; Electrical Communications
+          (<strong>Excellent with Honors</strong>) and an ongoing M.Sc. from Cairo University.
+          Hands-on expertise spanning high-speed data links, RF front-ends, PLLs, CDRs, and
+          mixed-signal systems.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-desc">Years Industry Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">N2P</div>
+          <div class="stat-desc">Latest Node Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10+</div>
+          <div class="stat-desc">IC Design Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">B+</div>
+          <div class="stat-desc">M.Sc. Accumulative Grade</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-in">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-line"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="exp-header">
+          <span class="exp-title">Analog IC Design Engineer</span>
+          <span class="exp-date">Nov 2023 – Present</span>
+        </div>
+        <div class="exp-company">Si-Vision (Synopsys Contractor)</div>
+        <div class="exp-location">Cairo, Egypt</div>
+        <ul class="exp-bullets">
+          <li>Currently working on LDO for MRDIMM after studying LDO topologies used in LP6v2 and DDR5.</li>
+          <li>Designed and verified RX blocks for the DDR LP5x family, including DFE, CML-to-CMOS converters, and strong-arm latches in TSMC N2P and N3P advanced nodes.</li>
+          <li>Contributed to UCIE Gen 2 development, focusing on TX driver calibrator design and characterization.</li>
+          <li>Performed aging, EM/IR, and reliability analysis on mixed-signal blocks to meet silicon lifetime targets.</li>
+          <li>Worked with constant-gm bias circuits, differential amplifiers, CMFB loops, and high-resolution DACs.</li>
+          <li>Mentored 2 graduate students on DDR5 TX/RX system implementation from JEDEC standard specs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="fade-in">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-badge">In Progress</span>
+        <div class="edu-degree">M.Sc. in Electronics</div>
+        <div class="edu-school">Cairo University</div>
+        <div class="edu-date">Feb 2024 – Present · Cairo, Egypt</div>
+        <div class="edu-note">Accumulative Grade: <strong style="color:var(--accent)">B+</strong></div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-badge" style="background:rgba(0,200,255,0.12); border-color:rgba(0,200,255,0.35)">Excellent with Honors</span>
+        <div class="edu-degree">B.Sc. in Electronics &amp; Electrical Communications Engineering</div>
+        <div class="edu-school">Cairo University</div>
+        <div class="edu-date">Sep 2018 – Jul 2023 · Cairo, Egypt</div>
+        <div class="edu-note">
+          Thesis: <em>24–44 GHz Point-to-Point Transceiver Front-End in 65nm CMOS</em>,
+          co-supervised by <strong style="color:var(--accent)">Analog Devices (ADI)</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-in">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="section-line"></div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">⚡</span>
+          <span class="project-date">Dec 2024</span>
+        </div>
+        <div class="project-title">Fully Differential Variable Gain Amplifier</div>
+        <div class="project-desc">Designed and simulated a fully differential VGA meeting specified gain range, bandwidth, and noise requirements. Deliverable for ELC601 graduate course.</div>
+        <span class="project-tag">TSMC N65</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">🔋</span>
+          <span class="project-date">Dec 2024</span>
+        </div>
+        <div class="project-title">Bandgap Reference &amp; PTAT Current Generator</div>
+        <div class="project-desc">Designed a bandgap circuit generating a PTAT reference current stable across process and voltage corners, with programmable temperature slope.</div>
+        <span class="project-tag">65nm CMOS</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">📡</span>
+          <span class="project-date">Jun 2024</span>
+        </div>
+        <div class="project-title">Half-Rate 10 Gbps All-Digital CDR</div>
+        <div class="project-desc">Designed a half-rate all-digital CDR targeting 10 Gbps operation. Covered phase detection, digital loop filter, and DCO integration.</div>
+        <span class="project-tag">ELC611</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">🔄</span>
+          <span class="project-date">May 2024</span>
+        </div>
+        <div class="project-title">2.5–2.7 GHz Fractional-N PLL</div>
+        <div class="project-desc">Designed Part 1 of a PLL with 10 MHz channel spacing, covering VCO design and loop filter optimization for a 2.5–2.7 GHz output range.</div>
+        <span class="project-tag">ELC611</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">📶</span>
+          <span class="project-date">Apr 2024</span>
+        </div>
+        <div class="project-title">High-Speed Receiver: VGA + CTLE + 3-Tap DFE</div>
+        <div class="project-desc">Responsible for latch design, full RX block integration, and TX/RX system-level integration for JESD204B compliance.</div>
+        <span class="project-tag">65nm CMOS</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">🚀</span>
+          <span class="project-date">Apr 2024</span>
+        </div>
+        <div class="project-title">Voltage-Mode SST TX Driver — JESD204B</div>
+        <div class="project-desc">Designed the SST driver in 65nm CMOS for up to 12.5 Gbps and determined optimal FFE tap weights for pre-emphasis.</div>
+        <span class="project-tag">12.5 Gbps</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">🌐</span>
+          <span class="project-date">Jul 2023</span>
+        </div>
+        <div class="project-title">24–44 GHz Transceiver Front-End</div>
+        <div class="project-desc">B.Sc. graduation project co-supervised by ADI. Designed a passive mixer and IF amplifier covering a 1–3 GHz IF band for a mmWave transceiver.</div>
+        <span class="project-tag">ADI-Supervised · 65nm CMOS</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-icon">📻</span>
+          <span class="project-date">Apr 2023</span>
+        </div>
+        <div class="project-title">Multistage Single-Ended LNA — 24–30 GHz</div>
+        <div class="project-desc">Designed a low-noise amplifier for the 24–30 GHz band using TSMC 65nm as RF elective coursework.</div>
+        <span class="project-tag">TSMC 65nm</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-label">Toolset</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-label">EDA Tools</div>
+        <div class="skill-pills">
+          <span class="pill">Cadence Virtuoso</span>
+          <span class="pill">Synopsys Custom Compiler</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">SPICE Simulators</div>
+        <div class="skill-pills">
+          <span class="pill">HSPICE</span>
+          <span class="pill">PrimeSim</span>
+          <span class="pill">FineSim</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">System Modeling</div>
+        <div class="skill-pills">
+          <span class="pill">MATLAB</span>
+          <span class="pill">Simulink</span>
+          <span class="pill">Verilog-A</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Scripting</div>
+        <div class="skill-pills">
+          <span class="pill">Python</span>
+          <span class="pill">Bash</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Version Control</div>
+        <div class="skill-pills">
+          <span class="pill">Perforce</span>
+          <span class="pill">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">OS / Office</div>
+        <div class="skill-pills">
+          <span class="pill">Linux</span>
+          <span class="pill">Windows</span>
+          <span class="pill">Microsoft Office</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Domain Expertise</div>
+        <div class="skill-pills">
+          <span class="pill">SerDes</span>
+          <span class="pill">DDR LP5x</span>
+          <span class="pill">UCIE Gen 2</span>
+          <span class="pill">PLL / CDR</span>
+          <span class="pill">RF Front-Ends</span>
+          <span class="pill">Mixed-Signal</span>
+          <span class="pill">LDO</span>
+          <span class="pill">DFE</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Languages</div>
+        <div class="skill-pills">
+          <span class="pill">Arabic (Native)</span>
+          <span class="pill">English (Professional)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+    <p class="contact-sub">
+      Open to new opportunities, collaborations, or research discussions in analog IC design.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:omarelgammal.ok@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        omarelgammal.ok@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/omarkhaledelgammal" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+        </svg>
+        LinkedIn Profile
+      </a>
+      <a href="tel:+201062900472" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.38 2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16z"/>
+        </svg>
+        +20 106 290 0472
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Omar Elgammal · Analog IC Design Engineer · Cairo, Egypt</p>
+</footer>
+
+<script>
+  // ── THEME TOGGLE ──
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') { html.classList.add('light'); toggle.textContent = '☀️'; }
+
+  toggle.addEventListener('click', () => {
+    const isLight = html.classList.toggle('light');
+    toggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+
+  // ── FADE-IN ANIMATION ──
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── ACTIVE NAV LINK ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
